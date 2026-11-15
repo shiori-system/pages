@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>栞システム | 物流・運送・倉庫会社の事務作業を自動化（Excel・VBA・AppSheet）</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <style>
     :root {
       --bg: #0d0d0d;
@@ -51,6 +53,7 @@
     }
 
     .logo span { color: var(--accent); }
+    .logo img { display: block; height: 40px; width: auto; }
 
     nav { display: flex; gap: 2rem; }
 
@@ -83,7 +86,7 @@
       position: relative;
       overflow: hidden;
       background-image:
-        linear-gradient(to right, rgba(13,13,13,0.92) 40%, rgba(13,13,13,0.5) 100%),
+        linear-gradient(to right, rgba(13,13,13,0.92) 40%, rgba(13,13,13,0.75) 100%),
         url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80');
       background-size: cover;
       background-position: center;
@@ -108,6 +111,19 @@
     }
 
     .hero-inner { max-width: 800px; }
+
+    /* ロゴ（ヒーロー右側） */
+    #hero { justify-content: space-between; gap: 3rem; }
+    .hero-logo {
+      flex: 0 0 auto;
+      width: clamp(280px, 34vw, 480px);
+      position: relative;
+      z-index: 1;
+    }
+    .hero-logo img {
+      display: block; width: 100%; height: auto;
+      filter: drop-shadow(0 6px 24px rgba(0,0,0,0.6));
+    }
 
     .hero-label {
       font-size: 0.75rem;
@@ -567,6 +583,8 @@
     .note-card .note-price { margin-top: 1rem; font-size: 1.1rem; font-weight: 800; color: var(--accent); flex: 0; }
     .note-card .note-price.free { color: var(--text2); font-size: 0.9rem; font-weight: 700; }
     .notes-more { margin-top: 1.75rem; }
+    .pain-stats.single { grid-template-columns: 1fr; max-width: 560px; }
+    .cases-more { margin-top: 1.75rem; font-size: 0.85rem; color: var(--text2); }
 
     /* ========== VIDEO ========== */
     #video { background: var(--bg); text-align: center; }
@@ -775,6 +793,9 @@
       }
 
       .hero-title { font-size: 1.6rem; }
+      #hero { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .hero-logo { order: -1; width: 62%; max-width: 260px; }
+      .logo img { height: 34px; }
       .hero-sub { font-size: 0.88rem; }
       section { padding: 44px 5%; }
 
@@ -810,12 +831,9 @@
 
   <!-- HEADER -->
   <header>
-    <div class="logo">栞<span>システム</span></div>
+    <div class="logo"><img src="images/logo-gold-header.png" alt="栞システム"></div>
     <nav>
-      <a href="#services">サービス</a>
       <a href="#cases">実績</a>
-      <a href="#pricing">料金</a>
-      <a href="#diagnosis">無料診断</a>
       <a href="#company">会社概要</a>
       <a href="#contact" class="nav-cta">無料診断を申し込む</a>
     </nav>
@@ -824,10 +842,7 @@
     </div>
   </header>
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#services" onclick="closeMenu()">サービス</a>
     <a href="#cases" onclick="closeMenu()">実績</a>
-    <a href="#pricing" onclick="closeMenu()">料金</a>
-    <a href="#diagnosis" onclick="closeMenu()">無料診断</a>
     <a href="#company" onclick="closeMenu()">会社概要</a>
     <a href="#contact" onclick="closeMenu()">無料診断を申し込む</a>
   </div>
@@ -848,6 +863,9 @@
         <a href="#contact" class="btn-primary">無料業務診断を申し込む</a>
         <a href="#cases" class="btn-secondary">実績を見る</a>
       </div>
+    </div>
+    <div class="hero-logo">
+      <img src="images/logo-gold.png" alt="栞システム ロゴ">
     </div>
   </section>
 
@@ -874,80 +892,11 @@
         <p>荷主別・車両別の売上や利益が、月末に集計するまで分からない。判断が後手に回る。</p>
       </div>
     </div>
-    <div class="pain-stats">
+    <div class="pain-stats single">
       <div class="pain-stat fade-in">
         <div class="num">66.4%</div>
         <div class="txt">「正社員が不足している」と答えた運輸・倉庫業の企業</div>
         <div class="src">出典：帝国データバンク「人手不足に対する企業の動向調査」（2025年1月）</div>
-      </div>
-      <div class="pain-stat fade-in">
-        <div class="num">75.7%</div>
-        <div class="txt">「専門的な定型業務が特定の人に集中している」と答えた製造・物流の経営層</div>
-        <div class="src">出典：ゴウリカ 製造・物流業界の業務時間と生産性に関する調査（2026年4月）</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label fade-in">Services</p>
-    <h2 class="section-title fade-in">自動化できる物流の業務</h2>
-    <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">いまの業務の流れやExcelを大きく変えずに、手作業の部分だけを自動にします。現場の入力はスマホからもできます。</p>
-    <div class="services-grid">
-      <div class="service-card fade-in">
-        <div class="service-icon">🧾</div>
-        <h3>請求書・運賃計算</h3>
-        <p>荷主ごとの締め日・運賃・付帯料金を自動で集計し、請求書の作成からPDF出力までボタン一つで。<br>（VBA・Excel）</p>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon">🚚</div>
-        <h3>配車・チャーター発注管理</h3>
-        <p>紙・電話・Excelに分散した配車や発注を一元管理。出先からスマホで確認・更新できます。<br>（AppSheet・スプレッドシート）</p>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon">📦</div>
-        <h3>入出荷・在庫の集計</h3>
-        <p>WMSや基幹システムから出したデータを、決まった形の日報・月報・ピッキングリストに自動で整形します。<br>（VBA・Excel）</p>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon">🗂️</div>
-        <h3>転記作業・日報の自動化</h3>
-        <p>点呼記録・運転日報・作業実績など、毎日の転記と二重入力をなくします。<br>（VBA・AppSheet）</p>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon">📊</div>
-        <h3>売上・利益の見える化</h3>
-        <p>荷主別・車両別・担当者別の売上と利益を、月末を待たずに確認できるダッシュボードにします。<br>（Excel・スプレッドシート）</p>
-      </div>
-      <div class="service-card fade-in">
-        <div class="service-icon">🔧</div>
-        <h3>既存マクロの引き継ぎ・修正</h3>
-        <p>作った人が辞めて分からなくなったExcelマクロを読み解き、直して、説明書を残します。</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- STRENGTHS -->
-  <section id="strengths">
-    <p class="section-label fade-in">Why Us</p>
-    <h2 class="section-title fade-in">選ばれる理由</h2>
-    <div class="divider fade-in"></div>
-    <div class="strengths-grid">
-      <div class="strength-item fade-in">
-        <p class="strength-num">01</p>
-        <h3>物流の現場を知っている</h3>
-        <p>運賃・締め日・チャーター・付帯作業。物流の言葉で話せるので、難しい要件定義は不要です。「システムを作ること」ではなく、現場で使われ続けることを目的にしています。</p>
-      </div>
-      <div class="strength-item fade-in">
-        <p class="strength-num">02</p>
-        <h3>効果を金額で示してから提案</h3>
-        <p>無料診断で「月に何時間・いくら分の作業が減るか」を先にお見せします。費用はその効果に見合う形でご提案するので、投資判断がしやすくなります。</p>
-      </div>
-      <div class="strength-item fade-in">
-        <p class="strength-num">03</p>
-        <h3>スピード対応と導入後の保守</h3>
-        <p>小回りの利く体制で、「急ぎで」にも柔軟に対応します。納品後の修正や追加も月額保守でお任せいただけるので、担当者が変わっても止まりません。</p>
       </div>
     </div>
   </section>
@@ -957,12 +906,10 @@
     <p class="section-label fade-in">Results</p>
     <h2 class="section-title fade-in">実績事例</h2>
     <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">物流・運輸の現場で実際に導入した仕組みです。</p>
     <div class="cases-grid">
       <div class="case-card fade-in">
         <p class="case-tag">物流業 / 請求業務の自動化</p>
         <h3>毎月10時間かかっていた請求書作成が、1クリックに</h3>
-        <p class="case-problem"><b>課題</b>取引先ごとに異なる形式の請求書を、毎月手作業で作成。月末に作業が集中し、担当者しか作り方が分からない状態でした。</p>
         <div class="case-metrics">
           <div class="metric">
             <div class="metric-val before">月10時間</div>
@@ -974,17 +921,14 @@
             <div class="metric-label">導入後</div>
           </div>
         </div>
-        <p class="case-desc">データ入力から請求書の作成・印刷・PDF出力までを、VBAでボタン一つにまとめました。</p>
         <ul class="case-effects">
-          <li>年間 <strong>約120時間</strong> の作業を削減</li>
-          <li>人件費に換算して <strong>年 約24万円</strong> 相当（時給2,000円で試算）</li>
+          <li>年間 <strong>約120時間・約24万円</strong> 分の作業を削減（時給2,000円で試算）</li>
           <li>担当者以外でも、同じ手順で請求書を作成可能に</li>
         </ul>
       </div>
       <div class="case-card fade-in">
         <p class="case-tag">運輸業 / チャーター発注管理アプリ</p>
         <h3>紙・電話・Excelに散らばった発注を、スマホ1つで一元管理</h3>
-        <p class="case-problem"><b>課題</b>チャーター発注が紙伝票・電話・Excelに分散。事務所に戻らないと状況が分からず、売上・利益も月末まで見えませんでした。</p>
         <div class="case-metrics">
           <div class="metric">
             <div class="metric-val before">紙・Excel</div>
@@ -996,16 +940,14 @@
             <div class="metric-label">導入後</div>
           </div>
         </div>
-        <p class="case-desc">AppSheetとスプレッドシートで、発注登録・一覧・カレンダー・ダッシュボードを1つのアプリに集約しました。</p>
         <ul class="case-effects">
           <li>出先からでも、発注状況を <strong>リアルタイムで確認・更新</strong></li>
-          <li>情報が1か所に集まり、<strong>誰でも同じ画面で</strong> 状況が分かる</li>
           <li>売上・利益を <strong>月末を待たずに</strong> 把握</li>
         </ul>
       </div>
     </div>
+    <p class="cases-more fade-in">ほかにも対応：入出荷・在庫の集計／点呼記録・日報の転記／作った人がいなくなったマクロの引き継ぎ・修正</p>
   </section>
-
 
   <!-- NOTE -->
   <section id="notes">
@@ -1036,77 +978,6 @@
     <div class="notes-more fade-in">
       <a href="https://note.com/shiori_system" class="btn-secondary" target="_blank" rel="noopener">noteで全記事を見る →</a>
     </div>
-  </section>
-
-  <!-- PRICING -->
-  <section id="pricing">
-    <p class="section-label fade-in">Pricing</p>
-    <h2 class="section-title fade-in">料金の目安</h2>
-    <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">正式なお見積もりは、無料業務診断で削減できる時間と金額をお伝えしたうえでご提示します。</p>
-    <div class="price-grid">
-      <div class="price-card fade-in">
-        <p class="price-name">ライト</p>
-        <p class="price-val">5万円<small>〜（税別）</small></p>
-        <p>帳票1つ・作業1つの自動化。<br>例：請求書の作成だけをボタン一つに。</p>
-        <p class="price-meta">納期の目安：1〜2週間</p>
-      </div>
-      <div class="price-card featured fade-in">
-        <p class="price-name">スタンダード</p>
-        <p class="price-val">15万円<small>〜（税別）</small></p>
-        <p>1つの業務の流れ全体を自動化。<br>例：請求＋運賃計算＋集計をまとめて。</p>
-        <p class="price-meta">納期の目安：3〜6週間</p>
-      </div>
-      <div class="price-card fade-in">
-        <p class="price-name">プレミアム</p>
-        <p class="price-val">30万円<small>〜（税別）</small></p>
-        <p>AppSheetアプリ＋Excel連携＋売上・利益の見える化。<br>例：配車・発注をスマホで一元管理。</p>
-        <p class="price-meta">納期の目安：1〜3か月</p>
-      </div>
-      <div class="price-card fade-in">
-        <p class="price-name">保守（月額）</p>
-        <p class="price-val">1万円<small>〜／月（税別）</small></p>
-        <p>納品後の修正、小さな追加、操作のお問い合わせに対応します。</p>
-        <p class="price-meta">担当者が変わっても止まらない体制に</p>
-      </div>
-    </div>
-    <ul class="price-notes fade-in">
-      <li>各プランとも、納品前の修正は2回まで含みます。それ以降は別途お見積もりします。</li>
-      <li>お支払いは、着手時に半額、納品時に残額をお願いしています。</li>
-    </ul>
-  </section>
-
-  <!-- DIAGNOSIS -->
-  <section id="diagnosis">
-    <p class="section-label fade-in">Free Check</p>
-    <h2 class="section-title fade-in">無料業務診断（30分）</h2>
-    <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">いまのExcelや業務の流れを見せていただくだけで、自動化できる作業と、その効果を金額でお伝えします。</p>
-    <ul class="diag-points fade-in">
-      <li>自動化できる作業と、できない作業の切り分け</li>
-      <li>削減できる時間と、人件費に換算した金額の目安</li>
-      <li>改善の進め方と、費用のおおよその目安</li>
-    </ul>
-    <div class="diag-steps fade-in">
-      <div class="diag-step">
-        <p class="step-no">STEP 01</p>
-        <h3>お申し込み</h3>
-        <p>下のフォームから。2営業日以内に日程をご連絡します。</p>
-      </div>
-      <div class="diag-step">
-        <p class="step-no">STEP 02</p>
-        <h3>30分の診断</h3>
-        <p>オンラインで全国対応。対面は埼玉南東部・東京都内でうかがいます。</p>
-      </div>
-      <div class="diag-step">
-        <p class="step-no">STEP 03</p>
-        <h3>改善案のご提示</h3>
-        <p>効果の金額と費用を並べてご提案。ご依頼いただくかは、その後でご判断ください。</p>
-      </div>
-    </div>
-    <p class="diag-note fade-in">診断のみで終わっても費用はかかりません。無理な営業もいたしません。</p>
-    <a href="#contact" class="btn-primary fade-in">無料業務診断を申し込む</a>
-    <p class="other-industry fade-in">物流以外の業種の方も、Excel・VBAによる業務改善のご相談を承っています。</p>
   </section>
 
   <!-- VIDEO -->
@@ -1153,6 +1024,7 @@
       </div>
     </div>
   </section>
+
 
   <!-- COMPANY -->
   <section id="company">
