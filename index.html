@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>栞システム | 物流・運送・倉庫会社の事務作業を自動化（Excel・VBA・AppSheet）｜埼玉県東部対応</title>
   <link rel="canonical" href="https://shiori-system.co.jp/">
-  <meta name="description" content="埼玉県東部（越谷・草加・春日部・三郷・八潮など）の物流・運送・倉庫会社の請求書・配車・発注・集計を、いま使っているExcelのままVBA・AppSheetで自動化。人手不足・属人化・転記作業の手間を減らします。無料業務診断受付中。">
+  <meta name="description" content="埼玉県東部（越谷・草加・春日部・三郷・八潮など）の物流・運送・倉庫会社の請求書・配車・発注・集計を、いま使っているExcelのままVBA・AppSheetで自動化。人手不足・属人化・転記作業の手間を減らします。お気軽にお問い合わせください。">
   <meta name="robots" content="index, follow">
 
   <!-- OGP（SNS・LINEでシェアされたときの表示） -->
@@ -452,6 +452,12 @@
     /* ========== PAINS ========== */
     #pains { background: var(--bg); }
 
+    .pain-answer { margin-top: 2.5rem; text-align: center; }
+    .pain-answer .lead { font-size: 1.5rem; font-weight: 800; color: var(--white); line-height: 1.7; }
+    .pain-answer .lead em { font-style: normal; color: var(--accent); }
+    .pain-answer .sub { margin-top: 0.6rem; font-size: 0.9rem; color: var(--text2); }
+    @media (max-width: 768px) { .pain-answer .lead { font-size: 0.95rem; } }
+
     .pains-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -615,17 +621,6 @@
 
 
     /* ========== NOTE ========== */
-    #notes { background: var(--bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .note-card { background: var(--bg3); border: 1px solid var(--border); padding: 1.4rem; text-decoration: none; color: var(--text); display: flex; flex-direction: column; transition: border-color 0.2s, transform 0.1s; }
-    .note-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-    .note-card.featured { border-color: var(--accent); }
-    .note-card .note-badge { font-size: 0.7rem; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 0.6rem; }
-    .note-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); line-height: 1.5; margin-bottom: 0.6rem; }
-    .note-card p { font-size: 0.82rem; color: var(--text2); line-height: 1.7; flex: 1; }
-    .note-card .note-price { margin-top: 1rem; font-size: 1.1rem; font-weight: 800; color: var(--accent); flex: 0; }
-    .note-card .note-price.free { color: var(--text2); font-size: 0.9rem; font-weight: 700; }
-    .notes-more { margin-top: 1.75rem; }
     .pain-stats.single { grid-template-columns: 1fr; max-width: 560px; }
     .cases-more { margin-top: 1.75rem; font-size: 0.85rem; color: var(--text2); }
 
@@ -642,7 +637,6 @@
     .video-caption { margin-top: 0.85rem; }
     .video-caption h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
     .video-caption p { font-size: 0.82rem; color: var(--text2); line-height: 1.7; }
-    .video-cta { margin-top: 1rem; }
     .video-points { list-style: none; margin-top: 0.6rem; }
     .video-points li { font-size: 0.82rem; color: var(--text); line-height: 1.7; padding-left: 1.1rem; position: relative; }
     .video-points li::before { content: '✓'; position: absolute; left: 0; color: var(--accent); }
@@ -850,6 +844,8 @@
 
       .metric-val { font-size: 1.2rem; }
       .metric-val.after { font-size: 1.5rem; }
+      .case-metrics:has(.long) { gap: 0.6rem; }
+      .metric-val.after.long { font-size: 1.12rem; }
 
       .company-table th { width: 110px; font-size: 0.8rem; }
       .company-table td { font-size: 0.85rem; }
@@ -878,7 +874,7 @@
     <nav>
       <a href="#cases">実績</a>
       <a href="#company">会社概要</a>
-      <a href="#contact" class="nav-cta">無料診断を申し込む</a>
+      <a href="#contact" class="nav-cta">お問い合わせ</a>
     </nav>
     <div class="hamburger" onclick="toggleMenu()" id="hamburger">
       <span></span><span></span><span></span>
@@ -887,7 +883,7 @@
   <div class="mobile-menu" id="mobileMenu">
     <a href="#cases" onclick="closeMenu()">実績</a>
     <a href="#company" onclick="closeMenu()">会社概要</a>
-    <a href="#contact" onclick="closeMenu()">無料診断を申し込む</a>
+    <a href="#contact" onclick="closeMenu()">お問い合わせ</a>
   </div>
 
   <!-- HERO -->
@@ -903,7 +899,7 @@
         いま使っているExcelのまま、ボタン一つで終わる仕組みに変えます。
       </p>
       <div class="hero-buttons">
-        <a href="#contact" class="btn-primary">無料業務診断を申し込む</a>
+        <a href="#contact" class="btn-primary">気軽に相談してみる</a>
         <a href="#cases" class="btn-secondary">実績を見る</a>
       </div>
     </div>
@@ -942,6 +938,10 @@
         <div class="src">出典：帝国データバンク「人手不足に対する企業の動向調査」（2025年1月）</div>
       </div>
     </div>
+    <div class="pain-answer fade-in">
+      <p class="lead">自動化の効果は、時短だけではありません。<br><em>なにより、手入力のミスがなくなります。</em></p>
+      <p class="sub">手で打ち直す作業がなくなるので、転記ミスや計算ミスを防げます。</p>
+    </div>
   </section>
 
   <!-- CASES -->
@@ -971,7 +971,7 @@
       </div>
       <div class="case-card fade-in">
         <p class="case-tag">運輸業 / チャーター発注管理アプリ</p>
-        <h3>紙・電話・Excelに散らばった発注を、スマホ1つで一元管理</h3>
+        <h3>紙・電話・Excelに散らばった発注を、ウェブアプリで一元管理</h3>
         <div class="case-metrics">
           <div class="metric">
             <div class="metric-val before">紙・Excel</div>
@@ -979,48 +979,19 @@
           </div>
           <div class="arrow">→</div>
           <div class="metric">
-            <div class="metric-val after">スマホで<br>一元管理</div>
+            <div class="metric-val after long">ウェブアプリで<br>一元管理</div>
             <div class="metric-label">導入後</div>
           </div>
         </div>
         <ul class="case-effects">
           <li>出先からでも、発注状況を <strong>リアルタイムで確認・更新</strong></li>
-          <li>売上・利益を <strong>月末を待たずに</strong> 把握</li>
+          <li>発注書・納品書・受領書・ドライバー指示書も <strong>PDFで保存</strong></li>
+          <li>売上・支払いを <strong>顧客別・運送会社別</strong> にダッシュボード表示</li>
+          <li>月末を待たずに、<strong>利益まで見える化</strong></li>
         </ul>
       </div>
     </div>
     <p class="cases-more fade-in">ほかにも対応：入出荷・在庫の集計／点呼記録・日報の転記／作った人がいなくなったマクロの引き継ぎ・修正</p>
-  </section>
-
-  <!-- NOTE -->
-  <section id="notes">
-    <p class="section-label fade-in">Know-how</p>
-    <h2 class="section-title fade-in">すぐ使えるExcelノウハウ（note）</h2>
-    <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">現場で作ってきた仕組みの一部を、記事とツールで公開しています。まずは自社で試してみたい方に。</p>
-    <div class="notes-grid">
-      <a class="note-card featured fade-in" href="https://note.com/shiori_system/n/n96d1d1ad9b3f" target="_blank" rel="noopener">
-        <p class="note-badge">おすすめ / 物流・EC向け</p>
-        <h3>見積・売上・請求書の運賃チェックがExcel関数で一瞬に</h3>
-        <p>出荷リストと運賃表を突き合わせて、請求ミスをその場で見つける方法。</p>
-        <p class="note-price">¥2,980</p>
-      </a>
-      <a class="note-card fade-in" href="https://note.com/shiori_system/n/nc8952d757d3c" target="_blank" rel="noopener">
-        <p class="note-badge">ツール付き</p>
-        <h3>CSV読込ツール（文字化け・0が消えるを解決）</h3>
-        <p>取引先や基幹システムのCSVを、崩さずにExcelへ取り込めるツール。</p>
-        <p class="note-price">¥500</p>
-      </a>
-      <a class="note-card fade-in" href="https://note.com/shiori_system/n/nf7dcc7c70803" target="_blank" rel="noopener">
-        <p class="note-badge">無料で読める</p>
-        <h3>Excelの表、壊されてませんか？ 入力フォームで防ぐ</h3>
-        <p>「触らせない・間違えさせない」入力フォームの考え方。</p>
-        <p class="note-price free">無料</p>
-      </a>
-    </div>
-    <div class="notes-more fade-in">
-      <a href="https://note.com/shiori_system" class="btn-secondary" target="_blank" rel="noopener">noteで全記事を見る →</a>
-    </div>
   </section>
 
   <!-- VIDEO -->
@@ -1064,7 +1035,6 @@
             <li>運賃表は何枚（いくつもの契約）あってもOK</li>
             <li>サイズ・都道府県の交点を、契約ごとに参照します</li>
           </ul>
-          <a href="https://note.com/shiori_system/n/n96d1d1ad9b3f" class="btn-primary video-cta" target="_blank" rel="noopener">noteで購入する（¥2,980）</a>
         </div>
       </div>
     </div>
@@ -1099,9 +1069,9 @@
   <!-- CONTACT -->
   <section id="contact">
     <p class="section-label fade-in">Contact</p>
-    <h2 class="section-title fade-in">無料業務診断のお申し込み・お問い合わせ</h2>
+    <h2 class="section-title fade-in">「こんなこと、できるかな？」<br>お気軽にお問い合わせください</h2>
     <div class="divider fade-in"></div>
-    <p class="section-desc fade-in">診断のお申し込み、業務の課題やご相談はこちらから。通常2営業日以内にご返信いたします。</p>
+    <p class="section-desc fade-in">まだ内容が固まっていなくても大丈夫です。通常2営業日以内にご返信いたします。</p>
     <div class="contact-inner">
       <form class="fade-in" action="https://formspree.io/f/mzdwoqoo" method="POST" onsubmit="formSubmit(event)">
         <div class="form-group">
@@ -1120,7 +1090,6 @@
           <label>ご相談の種類</label>
           <select name="category">
             <option value="">選択してください</option>
-            <option>無料業務診断の申し込み</option>
             <option>請求書・運賃計算</option>
             <option>配車・チャーター発注管理</option>
             <option>入出荷・在庫の集計</option>
@@ -1133,7 +1102,7 @@
         </div>
         <div class="form-group">
           <label>お問い合わせ内容<span>*</span></label>
-          <textarea name="message" placeholder="例）荷主ごとの請求書作成に毎月○時間かかっている／配車表をExcelで手作業で作っている など。診断希望の場合は、ご希望の日時（オンライン・対面）もお書きください。" required></textarea>
+          <textarea name="message" placeholder="例）荷主ごとの請求書作成に毎月○時間かかっている／配車表をExcelで手作業で作っている など" required></textarea>
         </div>
         <button type="submit" class="btn-submit">送信する</button>
       </form>
