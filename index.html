@@ -1107,15 +1107,15 @@
           <input type="email" name="email" placeholder="example@company.co.jp" required>
         </div>
         <div class="form-group">
-          <label>ご用件</label>
-          <select name="category">
+          <label>ご用件<span>*</span></label>
+          <select name="category" required onchange="updateMessageRequired(this.form)">
             <option value="">選択してください</option>
             <option>お問い合わせ</option>
             <option>運賃チェック アドイン 購入希望</option>
           </select>
         </div>
         <div class="form-group">
-          <label>お問い合わせ内容<span>*</span></label>
+          <label>お問い合わせ内容<span id="messageMark">*</span></label>
           <textarea name="message" placeholder="例）荷主ごとの請求書作成に毎月○時間かかっている／配車表をExcelで手作業で作っている など" required></textarea>
         </div>
         <button type="submit" class="btn-submit">送信する</button>
@@ -1150,6 +1150,13 @@
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
+    // 購入希望のときは、お問い合わせ内容を空欄でも送れるようにする
+    function updateMessageRequired(form) {
+      const isPurchase = form.category.value === '運賃チェック アドイン 購入希望';
+      form.message.required = !isPurchase;
+      document.getElementById('messageMark').textContent = isPurchase ? '（任意）' : '*';
+    }
+
     // フォーム送信（Formspree連携）
     async function formSubmit(e) {
       e.preventDefault();
@@ -1167,6 +1174,7 @@
         if (res.ok) {
           alert('お問い合わせを受け付けました。');
           form.reset();
+          updateMessageRequired(form);
         } else {
           alert('送信に失敗しました。時間をおいて再度お試しください。');
         }
